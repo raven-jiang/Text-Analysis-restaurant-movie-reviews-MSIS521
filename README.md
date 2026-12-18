@@ -1,29 +1,207 @@
-# Text-Analysis-MSIS-521
+# Customer Voice Intelligence | Restaurant Review Analytics
 
-This repository stores my assignments from the graduate curriculum – IT and Digital Marketing (MSIS 521). IA2 and IA3 work with text analysis on restaurant and movie reviews. 
+An NLP and Machine Learning project that analyses restaurant customer reviews, identifies sentiment patterns, detects recurring complaint areas, and translates customer feedback into actionable business recommendations.
 
-IA2: 
-Tokenize each of 100 restaurant and movie review in the collection (nltk), lemmatize all the words, remove all the stop‐words and the punctuations, convert each of the reviews in TD‐IDF vectors, and then POS‐tag each word and do a TD‐IDF vectorization. Finally, export to csv file.
+---
 
-IA3: 
-Transform 1000 restaurant and movie reviews into a term‐document matrix, lemmatize all the words, remove the stop‐words and punctuations, then use the LDA model to extract the topics on restaurant and movie reviews. Here are the top topics found and initial analysis conclusion.
+## 1. Project Overview
 
-Restaurant:
-Top-5 terms are:
-1)	“eat, price, like, people, restaurant”
-2)	“good, eat, another, food, shop, taste”
-3)	“pork, baht, delicious, good, quite”
-4)	“good, duck, eat, restaurant, like, delicious”
-5)	“soup, sweet, buffet, taste, eat”
-6)	“hat, people, store, eat, ask”
-The review could be describing a quality and cheap restaurant that offers soup, duck, pork and buffet, and is liked by customers.
+Customer reviews contain valuable information about customer satisfaction, service quality, food experience, and areas requiring improvement.
 
-Movie:
-Top-5 terms are:
-1)	“ha, like, also, wa, think”
-2)	“people, wa, see, also, time”
-3)	“like, one, many, also, ha”
-4)	“wa, say, lot, ha, good”
-5)	“say, ha, always, good, people”
-6)	“wa, ha, like, one, white”
-The review could be describing a comedy movie that audience shows enthusiasm and reacts to in laughters, explaining “ha”s and “wa”s. 
+This project uses Natural Language Processing (NLP) and Machine Learning to analyse restaurant reviews and understand what customers appreciate and what they complain about.
+
+The objective is to transform unstructured customer feedback into meaningful business insights that can support restaurant management and decision-making.
+
+## 2. Project Objectives
+
+- Analyse positive and negative customer sentiment.
+- Clean and preprocess unstructured review text.
+- Convert textual reviews into numerical features using TF-IDF.
+- Build a sentiment classification model using Logistic Regression.
+- Identify frequently occurring terms in negative reviews.
+- Categorise recurring customer complaint themes.
+- Develop actionable recommendations for restaurant businesses.
+
+## 3. Dataset
+
+**Source:** [Restaurant Reviews Dataset – Kaggle](https://www.kaggle.com/datasets/d4rklucif3r/restaurant-reviews)
+
+| Attribute | Details |
+|---|---|
+| Total reviews | 1,000 |
+| Positive reviews | 500 |
+| Negative reviews | 500 |
+| Columns | Review, Liked |
+| Missing values | 0 |
+
+The `Liked` column represents the sentiment label:
+
+- `1` – Positive review
+- `0` – Negative review
+
+## 4. Technologies and Tools
+
+- **Python** – Programming and analysis
+- **Pandas & NumPy** – Data manipulation
+- **NLTK** – Text preprocessing and lemmatization
+- **Scikit-learn** – TF-IDF and machine learning
+- **Matplotlib & Seaborn** – Data visualisation
+- **Jupyter Notebook** – Development environment
+- **Git & GitHub** – Version control
+
+## 5. Methodology
+
+### Step 1: Data Exploration
+- Loaded and inspected the restaurant review dataset.
+- Examined dataset dimensions, columns and missing values.
+- Analysed positive and negative sentiment distribution.
+
+### Step 2: Text Preprocessing
+- Converted text to lowercase.
+- Removed punctuation and special characters.
+- Removed English stopwords.
+- Applied lemmatization to normalise words.
+
+### Step 3: Feature Extraction
+Used TF-IDF (Term Frequency–Inverse Document Frequency) to convert textual reviews into numerical representations.
+
+Configuration:
+- Unigrams and bigrams.
+- Maximum features: 2,000.
+
+### Step 4: Sentiment Classification
+
+Implemented Logistic Regression to classify customer reviews into positive and negative sentiment categories.
+
+The dataset was divided into:
+- 80% training data.
+- 20% testing data.
+
+Stratified splitting was used to preserve the class distribution.
+
+### Step 5: Complaint Analysis
+
+Analysed negative reviews using keyword-based categorisation to identify recurring complaint areas.
+
+The categories included:
+- Food Quality
+- Waiting Time
+- Ambience
+- Service
+- Value for Money
+
+### Step 6: Business Insights
+
+Translated the analytical findings into recommendations for restaurant management.
+
+---
+
+## 6. Model Performance
+
+The Logistic Regression model achieved the following results on the test dataset:
+
+| Evaluation Metric | Score |
+|---|---:|
+| Accuracy | 79.5% |
+| Precision | 78.6% |
+| Recall | 81.0% |
+| F1 Score | 79.8% |
+
+The confusion matrix showed:
+
+| | Predicted Negative | Predicted Positive |
+|---|---:|---:|
+| Actual Negative | 78 | 22 |
+| Actual Positive | 19 | 81 |
+
+The model correctly classified 159 out of 200 test reviews.
+
+## 7. Key Business Findings
+
+The keyword-based analysis of negative reviews produced the following results:
+
+| Complaint Category | Reviews Matched |
+|---|---:|
+| Food Quality | 98 |
+| Waiting Time | 76 |
+| Ambience | 61 |
+| Service | 60 |
+| Value for Money | 22 |
+
+**Key observation:** Food quality and waiting time emerged as the two most frequently identified complaint areas.
+
+Note: These categories are not mutually exclusive. A review can match multiple categories. The results are preliminary keyword-based counts, not manually verified complaint classifications.
+
+## 8. Business Recommendations
+
+| Complaint Area | Recommended Action |
+|---|---|
+| Food Quality | Improve ingredient freshness, preparation consistency and quality checks. |
+| Waiting Time | Review kitchen workflow, order processing and staff allocation. |
+| Ambience | Evaluate cleanliness, seating comfort, lighting and atmosphere. |
+| Service | Improve staff training and customer handling. |
+| Value for Money | Review pricing, portion sizes and perceived value. |
+
+## 9. Project Structure
+
+```text
+customer-voice-intelligence/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── notebooks/
+│   ├── IA2 Raven Jiang P1.ipynb
+│   ├── IA3 Raven Jiang.ipynb
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_negative_review_analysis.ipynb
+│   ├── 03_business_insights.ipynb
+│   └── 04_sentiment_dashboard.ipynb
+│
+├── visualisations/
+│
+├── business_insights/
+│
+├── requirements.txt
+└── README.md
+```
+
+## 10. Limitations
+
+- The dataset contains only 1,000 reviews.
+- The model uses a single train-test split.
+- Keyword-based complaint categorisation can produce false positives.
+- Complaint categories can overlap.
+- Sentiment classification may not fully understand sarcasm, context or complex negation.
+- The findings should not be interpreted as proof of the causes of customer dissatisfaction.
+
+## 11. Future Scope
+
+Potential improvements include:
+
+- Aspect-Based Sentiment Analysis (ABSA).
+- Topic modelling using Latent Dirichlet Allocation (LDA).
+- More advanced contextual NLP models.
+- Improved complaint classification using manually labelled data.
+- An interactive Streamlit dashboard.
+- Analysis of customer feedback across different restaurant locations and time periods.
+
+## 12. Original Repository and Attribution
+
+This project builds upon the text-analysis assignment work in the original repository:
+
+**Original Repository:** [Text-Analysis-MSIS-521](https://github.com/raven-jiang/Text-Analysis-restaurant-movie-reviews-MSIS521)
+
+The original work covered:
+
+- **IA2:** Tokenisation, lemmatization, stopword removal, TF-IDF vectorisation and POS tagging.
+- **IA3:** Term-document matrix construction, preprocessing and LDA-based topic extraction for restaurant and movie reviews.
+
+The present project extends the restaurant-review analysis with sentiment classification, complaint keyword analysis, visualisations and business recommendations.
+
+Original notebook content and applicable licensing and attribution notices are retained.
+
+---
+
+*This project demonstrates the application of NLP and machine learning to customer feedback analysis and business decision-making.*
